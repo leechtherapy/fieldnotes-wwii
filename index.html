@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283d32">
+  <meta name="description" content="A thoughtfully designed WWII study guide. Explore 38 key terms, Canadian history, flashcards, practice quizzes, and connections that make history easier to remember.">
+  <title>Fieldnotes — WWII Study Guide</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#study" aria-label="Fieldnotes home"><span class="brand-icon">f<span>n</span><i></i></span><span>fieldnotes<span class="brand-dot">.</span></span></a>
+    <span class="header-divider"></span><span class="edition">THE HISTORY EDITION</span>
+    <nav class="mode-nav" aria-label="Study modes">
+      <a href="#study" data-view="study" class="active" aria-current="page">Study guide</a>
+      <a href="#flashcards" data-view="flashcards">Flashcards</a>
+      <a href="#quiz" data-view="quiz">Practice quiz</a>
+      <a href="#connections" data-view="connections">Memory links</a>
+    </nav>
+    <button class="icon-button print-button" id="print-button" aria-label="Print the study guide" title="Print study guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/><path d="M17 11h1"/></svg></button>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Study chapters">
+      <div class="sidebar-top"><span class="eyebrow">YOUR STUDY COMPANION</span><h2>World War II</h2><span class="sidebar-date">1939 — 1945</span></div>
+      <div class="chapter-heading"><span class="eyebrow">THE CHAPTERS</span><span class="small-count">05</span></div>
+      <nav id="chapter-nav" class="chapter-nav" aria-label="Filter by chapter"></nav>
+      <div class="sidebar-bottom">
+        <div class="progress-heading"><span>Your progress</span><span id="progress-fraction">0 / 38</span></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <p>One term at a time.<br>You’re making history stick.</p>
+        <button id="reset-progress" class="text-button" hidden>Reset progress</button>
+        <div class="sidebar-note"><span class="note-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></span><span>Understand the context.<br>Remember the connections.</span></div>
+      </div>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <section id="study-view" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="tiny-square"></span>THE SECOND WORLD WAR<span class="kicker-line"></span></div>
+            <h1>Big history.<br><em>Clear understanding.</em></h1>
+            <p>Your field guide to World War II. The key terms,<br class="desktop-break"> turning points, and connections—made memorable.</p>
+            <div class="hero-actions"><a class="button primary" href="#terms">Explore the guide<span aria-hidden="true">↗</span></a><a class="button secondary" href="#quiz">Test your knowledge<span aria-hidden="true">→</span></a></div>
+            <div class="hero-meta"><span><i></i>38 essential terms</span><span>5 focused chapters</span><span>A Canadian perspective</span></div>
+          </div>
+          <figure class="hero-image">
+            <div class="archive-label"><span class="tiny-square"></span>FROM THE ARCHIVES</div>
+            <div class="image-frame"><img src="./assets/normandy.jpg" alt="U.S. troops disembarking from a landing craft at Omaha Beach, Normandy, on D-Day, June 6, 1944" width="1200" height="900" fetchpriority="high"><div class="photo-date">06<span>JUN 1944</span></div></div>
+            <figcaption><span>Normandy, France · June 1944</span><span>ARCHIVE № 001</span></figcaption>
+          </figure>
+        </div>
+        <div class="chapter-strip" id="chapter-strip" aria-label="Chapter overview"></div>
+        <section class="terms-section" id="terms" aria-labelledby="terms-heading">
+          <div class="section-heading"><div><span class="eyebrow" id="section-eyebrow">THE STUDY GUIDE</span><h2 id="terms-heading">A little context. A lasting connection.</h2><p id="section-description">Short, quiz-ready definitions. No unnecessary detours.</p></div><div class="view-count" id="term-count">38 TERMS</div></div>
+          <div class="study-toolbar"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="term-search" placeholder="Find a term, event, or idea…" aria-label="Search terms and definitions"><kbd>/</kbd></label><select id="study-chapter" class="mobile-chapter-select" aria-label="Filter study terms by chapter"></select><label class="review-toggle"><input type="checkbox" id="unlearned-only"><span>Still to learn</span></label></div>
+          <div id="terms-grid" class="terms-grid"></div>
+          <div id="empty-state" class="empty-state" hidden><span class="empty-icon">↗</span><h3>No terms here. Yet.</h3><p id="empty-message">Try a different search or chapter.</p><button class="button secondary" id="clear-filters">Clear filters</button></div>
+        </section>
+        <section class="connections-preview"><div class="preview-label"><span class="eyebrow">CONNECT THE DOTS</span><span class="preview-number">01 → 02 → 03</span></div><div class="preview-copy"><h2>Don’t just memorize.<br><em>Make the connection.</em></h2><p>From appeasement to the Munich Pact. From the Scheldt to Antwerp. A few simple links help the bigger picture fall into place.</p><a href="#connections" class="text-link">Explore memory links <span aria-hidden="true">↗</span></a></div><div class="preview-chain"><div><span>01</span>Appeasement</div><span class="chain-arrow">↓</span><div><span>02</span>Munich Pact</div><span class="chain-arrow">↓</span><div><span>03</span>More territory</div></div></section>
+        <div class="study-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p><strong>A note on this guide.</strong> “Ghettos” is included once. “War in the Atlantic” is also listed as an alternate name for the Battle of the Atlantic. For class-specific meanings of “classification,” check your notes.</p></div>
+      </section>
+      <section id="flashcards-view" class="view practice-view" hidden aria-labelledby="flashcards-heading"><div class="page-heading"><span class="eyebrow">A LITTLE REPETITION GOES A LONG WAY</span><h1 id="flashcards-heading">Meet your <em>memory.</em></h1><p>Think of the definition. Flip to check. Mark what you know.</p></div><div class="practice-toolbar"><label>Chapter<select id="flashcard-chapter" aria-label="Flashcard chapter"></select></label><button id="shuffle-cards" class="button secondary">Shuffle cards <span aria-hidden="true">⇄</span></button></div><div class="flashcard-status"><span id="flashcard-category"></span><span id="flashcard-position" aria-live="polite"></span></div><button class="flashcard" id="flashcard" aria-label="Flip flashcard"><span class="flashcard-eyebrow" id="flashcard-label">THE TERM</span><span id="flashcard-content" class="flashcard-content"></span><span id="flashcard-hint" class="flashcard-hint">Think it through. Click to reveal the definition.</span><span class="flashcard-corner" aria-hidden="true">↻</span></button><div class="flashcard-controls"><button class="button secondary" id="previous-card" aria-label="Previous flashcard">← <span>Previous</span></button><button class="button primary" id="know-card">Mark as learned <span aria-hidden="true">✓</span></button><button class="button secondary" id="next-card" aria-label="Next flashcard"><span>Next</span> →</button></div><p class="keyboard-hint"><kbd>Space</kbd> to flip <span>·</span> <kbd>←</kbd> <kbd>→</kbd> to navigate</p></section>
+      <section id="quiz-view" class="view practice-view" hidden aria-labelledby="quiz-heading"><div class="page-heading"><span class="eyebrow">PUT YOUR KNOWLEDGE IN CONTEXT</span><h1 id="quiz-heading">Ready for a <em>little recall?</em></h1><p>No timer. No pressure. Just a clearer picture of what you know.</p></div><div id="quiz-setup" class="quiz-setup"><span class="quiz-stamp">FIELDNOTES / KNOWLEDGE CHECK</span><div class="setup-icon" id="quiz-icon"></div><h2>Make your next quiz<br>feel a little more familiar.</h2><p>Match each definition to its term. You’ll get feedback after every answer and a review at the end.</p><label class="quiz-select-label">Choose your chapter<select id="quiz-chapter" aria-label="Quiz chapter"></select></label><div class="quiz-details"><span><strong id="quiz-length">10</strong> questions</span><span><strong>4</strong> options each</span><span><strong>∞</strong> time to think</span></div><button id="start-quiz" class="button primary">Let’s begin <span aria-hidden="true">→</span></button><p class="small-print">Questions are shuffled every time. Your study progress stays separate.</p></div><div id="quiz-active" hidden><div class="quiz-progress-line"><span id="quiz-position"></span><span id="quiz-score"></span></div><div class="progress-track quiz-track"><div id="quiz-fill"></div></div><div class="question-panel"><span class="eyebrow">WHICH TERM MATCHES THIS DEFINITION?</span><h2 id="quiz-question"></h2><div id="quiz-options" class="quiz-options"></div><div id="quiz-feedback" class="quiz-feedback" hidden role="status"></div><button id="quiz-next" class="button primary" hidden>Next question <span aria-hidden="true">→</span></button></div><button class="text-button quit-quiz" id="quit-quiz">End quiz & return to setup</button></div><div id="quiz-results" class="quiz-results" hidden></div></section>
+      <section id="connections-view" class="view" hidden aria-labelledby="connections-heading"><div class="page-heading"><span class="eyebrow">REMEMBER THE RELATIONSHIPS</span><h1 id="connections-heading">History is <em>connected.</em></h1><p>Follow the links. Find the logic. Make the details stick.</p></div><div id="connections-grid" class="connections-grid"></div><aside class="distinction"><span class="eyebrow">AN IMPORTANT DISTINCTION</span><h2>Auschwitz ≠ the whole category.</h2><p><strong>Auschwitz</strong> was a camp complex that included a killing centre. <strong>Death camps</strong> is the broader term for camps built primarily for mass murder. Concentration camps mainly served imprisonment and forced labour, although people were also murdered in them.</p><button class="text-link" id="study-holocaust">Review the Holocaust chapter <span aria-hidden="true">↗</span></button></aside></section>
+      <footer class="site-footer"><div><span class="footer-brand">fieldnotes.</span><span>Made for understanding, not just remembering.</span></div><div class="footer-meta"><span>WWII · THE HISTORY EDITION</span><button id="photo-credit" class="text-button">Photo credit</button><a href="#" id="back-top" aria-label="Back to top">↑</a></div></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="credit-dialog"><button id="close-credit" class="icon-button" aria-label="Close photo credit">×</button><span class="eyebrow">FROM THE ARCHIVES</span><h2>Into the Jaws of Death</h2><p>Photograph by Robert F. Sargent, U.S. Coast Guard, June 6, 1944. U.S. troops landing at Omaha Beach, Normandy. This image depicts American troops, not the Canadian landings at Juno Beach.</p><p>Public domain. U.S. National Archives, via Wikimedia Commons.</p><a class="text-link" href="https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg" target="_blank" rel="noopener noreferrer">View the archival source ↗</a></dialog>
+</body>
+</html>
